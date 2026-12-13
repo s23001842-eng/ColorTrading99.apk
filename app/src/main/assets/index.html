@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    rel="shortcut icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a0a' stroke='%2300ffbf' stroke-width='4'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%2300ffbf' font-family='Arial,sans-serif' font-size='26' font-weight='bold'%3E9X%3C/text%3E%3C/svg%3E"
+  />
+  <title>COLUR TRADING 99</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: #000;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    #predictionBox {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #000000e8;
+      padding: 10px 14px;
+      border-radius: 16px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: bold;
+      width: 235px;
+      text-align: center;
+      border: 2px solid #00f7c5;
+      box-shadow: 0 0 15px #00ffbf88;
+      z-index: 99999;
+      cursor: grab;
+      user-select: none;
+      transition: width 0.35s ease, padding 0.35s ease, border-radius 0.35s ease;
+    }
+
+    /* ছোট (Minimized) অবস্থা */
+    #predictionBox.minimized {
+      width: 112px;
+      padding: 6px 10px;
+      border-radius: 24px;
+    }
+    #predictionBox.minimized #boxBody,
+    #predictionBox.minimized .version-tag {
+      display: none !important;
+    }
+    #predictionBox.minimized #boxTitle {
+      font-size: 12px;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .brand-logo-wrap {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #061816;
+      border: 1.5px solid #00ffbf;
+      box-shadow: 0 0 8px #00ffbf88;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #boxTitle {
+      font-size: 13px;
+      font-weight: bold;
+      color: #00ffbf;
+      text-shadow: 0 0 5px #00ffbf, 0 0 12px #00ffbf;
+      white-space: nowrap;
+    }
+
+    /* ছোট-বড় করার বাটন */
+    #toggleSizeBtn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid #00ffbf;
+      background: #0b2420;
+      color: #00ffbf;
+      font-size: 15px;
+      font-weight: bold;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .version-tag {
+      font-size: 10px;
+      color: #aaa;
+      margin-bottom: 8px;
+    }
+
+    .mode-switch {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 4px 0;
+      font-size: 11px;
+      font-weight: bold;
+      border-radius: 6px;
+      border: 1px solid #00ffbf;
+      background: transparent;
+      color: #00ffbf;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: #00ffbf;
+      color: #000;
+    }
+
+    .big { color: #09ff77; font-size: 20px; }
+    .small { color: #ff3b3b; font-size: 20px; }
+    .green { color: #00ff15; font-size: 16px; }
+    .red { color: #ff1a1a; font-size: 16px; }
+
+    .period { font-size: 12px; margin-top: 4px; color: #ccc; }
+    .timer { font-size: 13px; margin-top: 2px; color: #ffd000; }
+
+    .scan-summary {
+      font-size: 11px;
+      color: #00f7c5;
+      background: #081e1a;
+      border: 1px solid #00ffbf44;
+      border-radius: 6px;
+      padding: 5px;
+      margin-top: 5px;
+      display: none;
+      line-height: 1.35;
+      white-space: pre-line;
+    }
+
+    #loginForm input {
+      width: 90%;
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid #00ffbf66;
+      background: #111;
+      color: #fff;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .box-btn {
+      width: 96%;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: none;
+      background: #00ffbf;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .box-btn.secondary {
+      background: #1c1c1c;
+      color: #00ffbf;
+      border: 1px solid #00ffbf;
+    }
+    .box-btn.telegram {
+      background: #0088cc;
+      color: #fff;
+    }
+    .box-btn.warning {
+      background: #ffd000;
+      color: #000;
+    }
+    .box-btn.scan-btn {
+      background: linear-gradient(90deg, #00ffbf, #00c3ff);
+      color: #000;
+      margin-top: 6px;
+      margin-bottom: 2px;
+    }
+    .box-btn.scan-active {
+      background: linear-gradient(90deg, #ff3b3b, #ff8800);
+      color: #fff;
+    }
+
+    .user-bar {
+      font-size: 11px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+    .tg-mini-btn {
+      background: #0088cc;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .auto-mini-btn {
+      background: #222;
+      color: #00ffbf;
+      border: 1px solid #00ffbf66;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .logout-btn {
+      background: #ff3b3b;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    #scanPanel {
+      display: none;
+      margin-top: 6px;
+      padding: 8px;
+      border-radius: 10px;
+      background: #0b1414;
+      border: 1px solid #00ffbf66;
+    }
+    .scan-label {
+      font-size: 10px;
+      color: #ccc;
+      margin-bottom: 5px;
+    }
+    .digit-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3px;
+      margin-bottom: 7px;
+    }
+    .digit-sep {
+      color: #ffd000;
+      font-size: 13px;
+      padding: 0 2px;
+    }
+    .digit-input {
+      width: 28px;
+      height: 30px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 6px;
+      border: 1px solid #00ffbf;
+      background: #111;
+      color: #00ffbf;
+      outline: none;
+    }
+    .digit-input.bottom-group {
+      border-color: #ffd000;
+      color: #ffd000;
+    }
+    .scan-sub-row {
+      display: flex;
+      gap: 4px;
+    }
+    .scan-sub-row button {
+      flex: 1;
+      font-size: 11px;
+      padding: 5px;
+    }
+
+    #adminLockMsg, #loadingMsg {
+      color: #ff4d4d;
+      font-size: 12px;
+      line-height: 1.4;
+      padding: 8px;
+    }
+    #loadingMsg { color: #00ffbf; }
+
+    #updateBox {
+      background: #1a1400;
+      border: 1px solid #ffd000;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 6px;
+    }
+    #updateNoticeText {
+      font-size: 12px;
+      color: #ffd000;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #333;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #00ffbf88;
+      font-weight: bold;
+      display: none;
+      z-index: 100000;
+      opacity: 0.95;
+      font-size: 12px;
+      text-align: center;
+      max-width: 85%;
+    }
+    #toast.success { background: #00ff7f; color: #000; }
+    #toast.error { background: #ff3b3b; color: #fff; }
+
+    @media (max-width: 420px) and (max-height: 580px) {
+      #mainFrame { display: none; }
+      #predictionBox {
+        position: relative;
+        top: auto; bottom: auto; left: auto; right: auto;
+        margin: 8px auto;
+        width: 92%;
+        max-width: 248px;
+      }
+      #predictionBox.minimized {
+        width: 112px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <iframe id="mainFrame" src="about:blank"></iframe>
+
+  <div id="predictionBox">
+    <!-- নিজস্ব লোগো + টাইটেল + ছোট/বড় বাটন -->
+    <div class="brand-header">
+      <div class="brand-left">
+        <div class="brand-logo-wrap" id="brandLogoWrap">
+          <svg viewBox="0 0 64 64" width="22" height="22" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="32,4 58,18 58,46 32,60 6,46 6,18" fill="#071a17" stroke="#00ffbf" stroke-width="4"/>
+            <path d="M18 40 L26 26 L34 33 L46 20" fill="none" stroke="#ffd000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="46" cy="20" r="3.5" fill="#00ffbf"/>
+          </svg>
+        </div>
+        <div id="boxTitle">COLUR TRADING 99</div>
+      </div>
+      <button id="toggleSizeBtn" title="ছোট/বড় করুন">−</button>
+    </div>
+    <div class="version-tag" id="versionLabel">v1.0</div>
+
+    <div id="boxBody">
+      <div id="loadingMsg">Checking updates...</div>
+
+      <!-- আপডেট সিস্টেম বক্স -->
+      <div id="updateBox" style="display: none;">
+        <div id="updateNoticeText">নতুন আপডেট পাওয়া গেছে!</div>
+        <button id="updateNowBtn" class="box-btn warning">Update Now</button>
+        <button id="skipUpdateBtn" class="box-btn secondary" style="display: none;">Later</button>
+      </div>
+
+      <!-- এডমিনের লিংক ছাড়া লক -->
+      <div id="adminLockMsg" style="display: none;">
+        Admin Link Missing!<br/>
+        এডমিনের লিংক ছাড়া এটি কাজ করবে না।
+      </div>
+
+      <!-- একাউন্ট + টেলিগ্রাম + পাসওয়ার্ড -->
+      <div id="loginForm" style="display: none;">
+        <button id="registerLinkBtn" class="box-btn secondary">1. Create Account (Admin Link)</button>
+        <button id="telegramLinkBtn" class="box-btn telegram">2. Join Telegram Channel</button>
+        <input type="password" id="passwordInput" placeholder="Password দিন" />
+        <button id="loginBtn" class="box-btn">3. Login</button>
+      </div>
+
+      <!-- অটোমেটিক সিগন্যাল + অটো স্ক্রিন স্ক্যান সিস্টেম -->
+      <div id="predictionContent" style="display: none;">
+        <div class="user-bar">
+          <button id="openTgBtn" class="tg-mini-btn">Telegram</button>
+          <button id="autoModeBtn" class="auto-mini-btn">AUTO</button>
+          <button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+
+        <div class="mode-switch">
+          <button class="mode-btn active" onclick="setTimeframe(30, this)">30S</button>
+          <button class="mode-btn" onclick="setTimeframe(60, this)">1M</button>
+          <button class="mode-btn" onclick="setTimeframe(300, this)">5M</button>
+        </div>
+
+        <div id="bigSmall" class="big">BIG</div>
+        <div id="colorResult" class="green">GREEN</div>
+        <div id="numberResult">Number: 08</div>
+        <div id="scanSummary" class="scan-summary"></div>
+        <div id="period" class="period">Period: --</div>
+        <div id="timer" class="timer">00:00</div>
+
+        <!-- স্ক্যান বাটন -->
+        <button id="autoScanBtn" class="box-btn scan-btn">স্ক্যান (AUTO SCAN)</button>
+
+        <!-- ব্যাকআপ প্যানেল -->
+        <div id="scanPanel">
+          <div class="scan-label">(প্রথম ৩টি যোগ) - (শেষ ২টি যোগ) হিসাব:</div>
+          <div class="digit-row">
+            <input type="number" min="0" max="9" class="digit-input" id="scanD1" placeholder="২" />
+            <input type="number" min="0" max="9" class="digit-input" id="scanD2" placeholder="৩" />
+            <input type="number" min="0" max="9" class="digit-input" id="scanD3" placeholder="৪" />
+            <span class="digit-sep">-</span>
+            <input type="number" min="0" max="9" class="digit-input bottom-group" id="scanD4" placeholder="০" />
+            <input type="number" min="0" max="9" class="digit-input bottom-group" id="scanD5" placeholder="১" />
+          </div>
+          <div class="scan-sub-row">
+            <button id="calcScanBtn" class="box-btn">হিসাব দেখুন</button>
+            <button id="ocrScanBtn" class="box-btn secondary">ছবি স্ক্যান</button>
+          </div>
+          <input type="file" id="scanFileInput" accept="image/*" style="display:none;" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <video id="screenVideo" autoplay playsinline style="display:none;"></video>
+  <canvas id="screenCanvas" style="display:none;"></canvas>
+
+  <div id="toast"></div>
+
+  <script>
+    /* ================= ছোট-বড় (MINIMIZE / MAXIMIZE) সিস্টেম ================= */
+    const box = document.getElementById("predictionBox");
+    const toggleSizeBtn = document.getElementById("toggleSizeBtn");
+    const boxTitle = document.getElementById("boxTitle");
+
+    toggleSizeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const minimized = box.classList.toggle("minimized");
+      toggleSizeBtn.innerText = minimized ? "+" : "−";
+      boxTitle.innerText = minimized ? "99" : "COLUR TRADING 99";
+    });
+
+    /* ================= আপডেট সিস্টেম ও এডমিন কনফিগ ================= */
+    const APP_VERSION = "1.0";
+    const REMOTE_CONFIG_URL = "https://s23001842-eng.github.io/color-trading/config.json";
+
+    const DEFAULT_CONFIG = {
+      version: "1.0",
+      forceUpdate: false,
+      updateUrl: "https://github.com/s23001842-eng/color-trading/releases/latest/download/ColorTrading9X.apk",
+      notice: "",
+      logoUrl: "",
+      siteUrl: "https://hgnice.biz/#/register?invitationCode=887641042109",
+      telegramUrl: "https://t.me/ssalmankan4",
+      loginPassword: "1234"
+    };
+
+    let ADMIN_CONFIG = { ...DEFAULT_CONFIG };
+
+    function isValidHttpUrl(url) {
+      if (!url || typeof url !== "string") return false;
+      const trimmed = url.trim();
+      return trimmed.startsWith("http://") || trimmed.startsWith("https://");
+    }
+
+    function isNewerVersion(remoteVer, localVer) {
+      if (!remoteVer || !localVer) return false;
+      const rParts = String(remoteVer).split(".").map(Number);
+      const lParts = String(localVer).split(".").map(Number);
+      const len = Math.max(rParts.length, lParts.length);
+      for (let i = 0; i < len; i++) {
+        const r = rParts[i] || 0;
+        const l = lParts[i] || 0;
+        if (r > l) return true;
+        if (r < l) return false;
+      }
+      return false;
+    }
+
+    function applyCustomLogo(logoUrl) {
+      if (!isValidHttpUrl(logoUrl)) return;
+      const wrap = document.getElementById("brandLogoWrap");
+      wrap.innerHTML = `<img src="${logoUrl}" alt="Logo" />`;
+      const favicon = document.querySelector("link[rel='shortcut icon']");
+      if (favicon) favicon.href = logoUrl;
+    }
+
+    async function loadRemoteConfig() {
+      if (!isValidHttpUrl(REMOTE_CONFIG_URL)) {
+        return DEFAULT_CONFIG;
+      }
+      try {
+        const sep = REMOTE_CONFIG_URL.includes("?") ? "&" : "?";
+        const res = await fetch(REMOTE_CONFIG_URL + sep + "t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("Network error");
+        const data = await res.json();
+        return { ...DEFAULT_CONFIG, ...data };
+      } catch (err) {
+        return DEFAULT_CONFIG;
+      }
+    }
+
+    /* ================= ULTRA SMART PREDICTION ================= */
+    function ultraSmartPrediction() {
+      const bsRand = Math.random();
+      const bigSmall = (bsRand < 0.58) ? "BIG" : "SMALL";
+      let number;
+      if (bigSmall === "BIG") {
+        const nums = [5,6,7,8,9];
+        number = nums[Math.floor(Math.random() * nums.length)];
+      } else {
+        const nums = [0,1,2,3,4];
+        number = nums[Math.floor(Math.random() * nums.length)];
+      }
+      const color = (number % 2 === 0) ? "GREEN" : "RED";
+
+      return { bigSmall, number: String(number).padStart(2, "0"), color };
+    }
+
+    /* ================= আপনার দেওয়া (৩+২) বিয়োগ ফর্মুলা ================= */
+    function calculateScanFormula(n1, n2, n3, n4, n5) {
+      const top3Sum = n1 + n2 + n3;
+      const bottom2Sum = n4 + n5;
+      const diffAbs = Math.abs(top3Sum - bottom2Sum);
+
+      const bigSmall = (bottom2Sum < top3Sum) ? "BIG" : "SMALL";
+      const formattedNum = String(diffAbs).padStart(2, "0");
+
+      const lastDigit = diffAbs % 10;
+      const color = (lastDigit % 2 !== 0) ? "GREEN" : "RED";
+      const isViolet = (lastDigit === 0 || lastDigit === 5);
+
+      const formulaText = `(${n1}+${n2}+${n3})-(${n4}+${n5})=${formattedNum}`;
+
+      return {
+        top3Sum,
+        bottom2Sum,
+        diffAbs,
+        bigSmall,
+        number: formattedNum,
+        color,
+        isViolet,
+        formulaText
+      };
+    }
+
+    /* ================= PERIOD GENERATOR ================= */
+    function getISTElapsedSeconds() {
+      const now = new Date();
+      const istOffset = 5.5 * 60;
+      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const istTime = new Date(utc + (istOffset * 60000));
+
+      const hours = istTime.getHours();
+      const minutes = istTime.getMinutes();
+      const seconds = istTime.getSeconds();
+
+      const startHour = 5;
+      const startMinute = 30;
+
+      let elapsedSeconds = (hours * 3600 + minutes * 60 + seconds) - (startHour * 3600 + startMinute * 60);
+      if (elapsedSeconds < 0) elapsedSeconds = 0;
+
+      return { istTime, elapsedSeconds };
+    }
+
+    const periodPrefixes = {
+      30: "100005",
+      60: "100001",
+      300: "100003"
+    };
+
+    function generatePeriod(intervalSeconds) {
+      const { istTime, elapsedSeconds } = getISTElapsedSeconds();
+      const totalPeriods = Math.floor(elapsedSeconds / intervalSeconds);
+      const upcomingPeriod = totalPeriods + 1;
+
+      const yyyy = istTime.getFullYear();
+      const mm = String(istTime.getMonth() + 1).padStart(2, '0');
+      const dd = String(istTime.getDate()).padStart(2, '0');
+      const datePart = `${yyyy}${mm}${dd}`;
+      const prefix = periodPrefixes[intervalSeconds] || "100005";
+      const periodNumber = prefix + String(upcomingPeriod).padStart(4, '0');
+
+      return datePart + periodNumber;
+    }
+
+    function updateTimer(intervalSeconds) {
+      const { elapsedSeconds } = getISTElapsedSeconds();
+      const remainingSeconds = intervalSeconds - (elapsedSeconds % intervalSeconds);
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+      const secs = String(remainingSeconds % 60).padStart(2, '0');
+      document.getElementById("timer").innerText = `${mins}:${secs}`;
+    }
+
+    /* ================= FIXED RESULT PER PERIOD ================= */
+    let selectedInterval = 30;
+    let timerInterval = null;
+    let isScanMode = false;
+    let scannedPeriod = "";
+
+    const fixedResults = {
+      30: { period: "", prediction: null },
+      60: { period: "", prediction: null },
+      300: { period: "", prediction: null }
+    };
+
+    function renderResult(pred, periodText, scanText = "") {
+      const bigSmallEl = document.getElementById("bigSmall");
+      const colorEl = document.getElementById("colorResult");
+      const numberEl = document.getElementById("numberResult");
+      const periodEl = document.getElementById("period");
+      const summaryEl = document.getElementById("scanSummary");
+
+      bigSmallEl.innerText = pred.bigSmall === "BIG" ? "BIG (বড়)" : "SMALL (ছোট)";
+      bigSmallEl.className = pred.bigSmall === "BIG" ? "big" : "small";
+
+      const violetTag = pred.isViolet ? " + VIOLET" : "";
+      colorEl.innerText = pred.color + violetTag;
+      colorEl.className = pred.color === "GREEN" ? "green" : "red";
+
+      numberEl.innerText = "Number: " + pred.number;
+      periodEl.innerText = "Period: " + periodText;
+
+      if (scanText) {
+        summaryEl.innerText = scanText;
+        summaryEl.style.display = "block";
+      } else {
+        summaryEl.style.display = "none";
+      }
+    }
+
+    function setTimeframe(seconds, btn) {
+      selectedInterval = seconds;
+      isScanMode = false;
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      updatePrediction();
+    }
+
+    function updatePrediction() {
+      const newPeriod = generatePeriod(selectedInterval);
+
+      if (isScanMode && scannedPeriod === newPeriod) {
+        updateTimer(selectedInterval);
+        return;
+      }
+
+      if (isScanMode && scannedPeriod !== newPeriod) {
+        isScanMode = false;
+      }
+
+      const state = fixedResults[selectedInterval];
+      if (newPeriod !== state.period) {
+        state.period = newPeriod;
+        state.prediction = ultraSmartPrediction();
+      }
+
+      renderResult(state.prediction, state.period);
+      updateTimer(selectedInterval);
+    }
+
+    function showToast(message, type) {
+      const toast = document.getElementById("toast");
+      toast.innerText = message;
+      toast.className = type;
+      toast.style.display = "block";
+      setTimeout(() => {
+        toast.style.display = "none";
+      }, 3200);
+    }
+
+    /* ================= স্ক্যান বাটন ও অটো স্ক্রিন স্ক্যান ================= */
+    const scanInputs = [
+      document.getElementById("scanD1"),
+      document.getElementById("scanD2"),
+      document.getElementById("scanD3"),
+      document.getElementById("scanD4"),
+      document.getElementById("scanD5")
+    ];
+
+    scanInputs.forEach((inp, idx) => {
+      inp.addEventListener("input", () => {
+        const val = inp.value.replace(/\D/g, "");
+        inp.value = val.length > 1 ? val.slice(-1) : val;
+        if (inp.value && idx < scanInputs.length - 1) {
+          scanInputs[idx + 1].focus();
+        }
+      });
+    });
+
+    function applyScannedFiveDigits(digitsArray, sourceLabel) {
+      const nums = digitsArray.slice(0, 5).map(Number);
+      if (nums.length < 5 || nums.some(isNaN)) return false;
+
+      nums.forEach((n, i) => { scanInputs[i].value = n; });
+      const res = calculateScanFormula(nums[0], nums[1], nums[2], nums[3], nums[4]);
+
+      scannedPeriod = generatePeriod(selectedInterval);
+      isScanMode = true;
+
+      const reason = res.bottom2Sum < res.top3Sum
+        ? `শেষ ২টার যোগ কম (${res.bottom2Sum} < ${res.top3Sum})`
+        : `শেষ ২টার যোগ বেশি/সমান (${res.bottom2Sum} ≥ ${res.top3Sum})`;
+
+      const summary = `${res.formulaText}\n${reason}`;
+      renderResult(res, `${scannedPeriod} [${sourceLabel}]`, summary);
+      return true;
+    }
+
+    window.receiveScannedNumbers = function(csvOrString) {
+      const digits = String(csvOrString).match(/[0-9]/g);
+      if (digits && digits.length >= 5) {
+        applyScannedFiveDigits(digits, "SCREEN SCAN");
+        showToast("মোবাইল স্ক্রিন থেকে অটো স্ক্যান সম্পন্ন!", "success");
+      }
+    };
+
+    function loadTesseract() {
+      return new Promise((resolve, reject) => {
+        if (window.Tesseract) return resolve(window.Tesseract);
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+        s.onload = () => resolve(window.Tesseract);
+        s.onerror = () => reject(new Error("OCR লোড হয়নি"));
+        document.head.appendChild(s);
+      });
+    }
+
+    let screenStream = null;
+    let autoScanTimer = null;
+    let isScreenAutoScanning = false;
+    let isNativeScanning = false;
+
+    async function captureAndScanFromVideo() {
+      const video = document.getElementById("screenVideo");
+      const canvas = document.getElementById("screenCanvas");
+      if (!video.videoWidth || !video.videoHeight) return;
+
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      try {
+        const Tesseract = await loadTesseract();
+        const { data: { text } } = await Tesseract.recognize(canvas, "eng");
+        const singleDigits = text.match(/\b[0-9]\b/g);
+        if (singleDigits && singleDigits.length >= 5) {
+          applyScannedFiveDigits(singleDigits.slice(0, 5), "AUTO SCAN");
+        }
+      } catch (e) {}
+    }
+
+    function stopScreenAutoScan() {
+      isScreenAutoScanning = false;
+      if (isNativeScanning && window.AndroidScanner && typeof window.AndroidScanner.stopAutoScan === "function") {
+        window.AndroidScanner.stopAutoScan();
+      }
+      isNativeScanning = false;
+
+      if (autoScanTimer) {
+        clearInterval(autoScanTimer);
+        autoScanTimer = null;
+      }
+      if (screenStream) {
+        screenStream.getTracks().forEach(t => t.stop());
+        screenStream = null;
+      }
+      const btn = document.getElementById("autoScanBtn");
+      btn.innerText = "স্ক্যান (AUTO SCAN)";
+      btn.classList.remove("scan-active");
+    }
+
+    document.getElementById("autoScanBtn").addEventListener("click", async () => {
+      const panel = document.getElementById("scanPanel");
+      const btn = document.getElementById("autoScanBtn");
+
+      if (isScreenAutoScanning || isNativeScanning) {
+        stopScreenAutoScan();
+        showToast("অটো স্ক্যান বন্ধ করা হয়েছে", "error");
+        return;
+      }
+
+      if (window.AndroidScanner && typeof window.AndroidScanner.startAutoScan === "function") {
+        isNativeScanning = true;
+        btn.innerText = "STOP AUTO SCAN";
+        btn.classList.add("scan-active");
+        window.AndroidScanner.startAutoScan();
+        showToast("মোবাইল স্ক্রিন অটো-স্ক্যান শুরু হয়েছে!", "success");
+        return;
+      }
+
+      if (navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === "function") {
+        try {
+          showToast("স্ক্রিন শেয়ার অনুমতি দিন...", "success");
+          screenStream = await navigator.mediaDevices.getDisplayMedia({
+            video: { cursor: "never" },
+            audio: false
+          });
+          const video = document.getElementById("screenVideo");
+          video.srcObject = screenStream;
+          await video.play();
+
+          isScreenAutoScanning = true;
+          btn.innerText = "STOP AUTO SCAN";
+          btn.classList.add("scan-active");
+
+          screenStream.getVideoTracks()[0].onended = stopScreenAutoScan;
+
+          await captureAndScanFromVideo();
+          autoScanTimer = setInterval(captureAndScanFromVideo, 5000);
+          showToast("অটো স্ক্রিন স্ক্যান চালু হয়েছে!", "success");
+          return;
+        } catch (err) {}
+      }
+
+      const isOpen = panel.style.display === "block";
+      panel.style.display = isOpen ? "none" : "block";
+      if (!isOpen) {
+        scanInputs[0].focus();
+        showToast("ছবি স্ক্যান করুন অথবা ৫টি নম্বর দিন", "error");
+      }
+    });
+
+    document.getElementById("calcScanBtn").addEventListener("click", () => {
+      const vals = scanInputs.map(el => el.value.trim());
+      if (vals.some(v => v === "" || isNaN(Number(v)))) {
+        showToast("৫টি নম্বর সঠিকভাবে দিন!", "error");
+        return;
+      }
+      applyScannedFiveDigits(vals, "SCAN");
+      showToast("হিসাব সম্পন্ন হয়েছে!", "success");
+    });
+
+    document.getElementById("ocrScanBtn").addEventListener("click", () => {
+      document.getElementById("scanFileInput").click();
+    });
+
+    document.getElementById("scanFileInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      showToast("স্ক্রিনশট স্ক্যান করা হচ্ছে...", "success");
+      try {
+        const Tesseract = await loadTesseract();
+        const { data: { text } } = await Tesseract.recognize(file, "eng");
+        const singleDigits = text.match(/\b[0-9]\b/g);
+        if (singleDigits && singleDigits.length >= 5) {
+          applyScannedFiveDigits(singleDigits.slice(0, 5), "IMG SCAN");
+          showToast("স্ক্রিনশট স্ক্যান সফল হয়েছে!", "success");
+        } else {
+          showToast("ছবি থেকে ৫টি নম্বর পাওয়া যায়নি, হাতে লিখে দিন।", "error");
+        }
+      } catch (err) {
+        showToast("অফলাইনে OCR কাজ করছে না, ৫টি নম্বর লিখে দিন।", "error");
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("autoModeBtn").addEventListener("click", () => {
+      stopScreenAutoScan();
+      isScanMode = false;
+      document.getElementById("scanPanel").style.display = "none";
+      updatePrediction();
+      showToast("Auto Mode চালু হয়েছে", "success");
+    });
+
+    /* ================= LOGIN + TELEGRAM + ADMIN LINK ================= */
+    let hasVisitedRegister = localStorage.getItem("visitedAdminReg") === "true";
+    let hasJoinedTelegram = localStorage.getItem("joinedTelegram") === "true";
+
+    function startMainWidget() {
+      document.getElementById("loginForm").style.display = "none";
+      document.getElementById("predictionContent").style.display = "block";
+      updatePrediction();
+      if (!timerInterval) {
+        timerInterval = setInterval(updatePrediction, 1000);
+      }
+    }
+
+    function proceedAfterUpdateCheck() {
+      if (!isValidHttpUrl(ADMIN_CONFIG.siteUrl)) {
+        document.getElementById("adminLockMsg").style.display = "block";
+        document.getElementById("mainFrame").src = "about:blank";
+        return;
+      }
+
+      document.getElementById("mainFrame").src = ADMIN_CONFIG.siteUrl;
+
+      const savedPass = localStorage.getItem("registeredPass");
+      if (hasVisitedRegister && hasJoinedTelegram && savedPass === ADMIN_CONFIG.loginPassword) {
+        startMainWidget();
+      } else {
+        document.getElementById("loginForm").style.display = "block";
+      }
+    }
+
+    async function initApp() {
+      document.getElementById("versionLabel").innerText = "v" + APP_VERSION;
+      ADMIN_CONFIG = await loadRemoteConfig();
+      applyCustomLogo(ADMIN_CONFIG.logoUrl);
+      document.getElementById("loadingMsg").style.display = "none";
+
+      if (ADMIN_CONFIG.version && isNewerVersion(ADMIN_CONFIG.version, APP_VERSION)) {
+        const updateBox = document.getElementById("updateBox");
+        const noticeEl = document.getElementById("updateNoticeText");
+        const updateBtn = document.getElementById("updateNowBtn");
+        const skipBtn = document.getElementById("skipUpdateBtn");
+
+        noticeEl.innerText = ADMIN_CONFIG.notice
+          ? `নতুন আপডেট (v${ADMIN_CONFIG.version}): ${ADMIN_CONFIG.notice}`
+          : `নতুন আপডেট পাওয়া গেছে (v${ADMIN_CONFIG.version})!`;
+
+        updateBox.style.display = "block";
+
+        updateBtn.onclick = () => {
+          if (isValidHttpUrl(ADMIN_CONFIG.updateUrl)) {
+            window.open(ADMIN_CONFIG.updateUrl, "_blank");
+          } else {
+            showToast("আপডেট লিংক পাওয়া যায়নি!", "error");
+          }
+        };
+
+        if (ADMIN_CONFIG.forceUpdate) {
+          return;
+        } else {
+          skipBtn.style.display = "block";
+          skipBtn.onclick = () => {
+            updateBox.style.display = "none";
+            proceedAfterUpdateCheck();
+          };
+          return;
+        }
+      }
+
+      proceedAfterUpdateCheck();
+    }
+
+    document.getElementById("registerLinkBtn").addEventListener("click", () => {
+      hasVisitedRegister = true;
+      localStorage.setItem("visitedAdminReg", "true");
+      document.getElementById("mainFrame").src = ADMIN_CONFIG.siteUrl;
+      window.open(ADMIN_CONFIG.siteUrl, "_blank");
+      showToast("একাউন্ট খোলার পর টেলিগ্রামে জয়েন করুন", "success");
+    });
+
+    document.getElementById("telegramLinkBtn").addEventListener("click", () => {
+      hasJoinedTelegram = true;
+      localStorage.setItem("joinedTelegram", "true");
+      window.open(ADMIN_CONFIG.telegramUrl, "_blank");
+      showToast("টেলিগ্রামে জয়েন করে Password দিন", "success");
+    });
+
+    document.getElementById("openTgBtn").addEventListener("click", () => {
+      window.open(ADMIN_CONFIG.telegramUrl, "_blank");
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const enteredPass = document.getElementById("passwordInput").value.trim();
+
+      if (!hasVisitedRegister) {
+        showToast("আগে Admin Link থেকে একাউন্ট খুলুন!", "error");
+        return;
+      }
+      if (!hasJoinedTelegram) {
+        showToast("আগে Telegram চ্যানেলে জয়েন করুন!", "error");
+        return;
+      }
+      if (enteredPass !== ADMIN_CONFIG.loginPassword) {
+        showToast("ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।", "error");
+        return;
+      }
+
+      localStorage.setItem("registeredPass", enteredPass);
+      showToast("সফলভাবে লগইন হয়েছে!", "success");
+      startMainWidget();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      stopScreenAutoScan();
+      localStorage.removeItem("registeredPass");
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById("predictionContent").style.display = "none";
+      document.getElementById("loginForm").style.display = "block";
+      showToast("লগআউট করা হয়েছে", "error");
+    });
+
+    /* ================= DRAGGABLE BOX (PC & MOBILE) ================= */
+    let isDragging = false;
+    let offsetX = 0, offsetY = 0;
+
+    function startDrag(clientX, clientY, target) {
+      if (target.tagName === "INPUT" || target.tagName === "BUTTON") return;
+      isDragging = true;
+      const rect = box.getBoundingClientRect();
+      offsetX = clientX - rect.left;
+      offsetY = clientY - rect.top;
+      box.style.right = "auto";
+      box.style.bottom = "auto";
+      box.style.left = rect.left + "px";
+      box.style.top = rect.top + "px";
+      box.style.cursor = "grabbing";
+    }
+
+    function moveDrag(clientX, clientY) {
+      if (!isDragging) return;
+      box.style.left = (clientX - offsetX) + "px";
+      box.style.top = (clientY - offsetY) + "px";
+    }
+
+    function stopDrag() {
+      isDragging = false;
+      box.style.cursor = "grab";
+    }
+
+    box.addEventListener("mousedown", (e) => startDrag(e.clientX, e.clientY, e.target));
+    document.addEventListener("mousemove", (e) => moveDrag(e.clientX, e.clientY));
+    document.addEventListener("mouseup", stopDrag);
+
+    box.addEventListener("touchstart", (e) => {
+      const touch = e.touches[0];
+      startDrag(touch.clientX, touch.clientY, e.target);
+    }, { passive: true });
+    document.addEventListener("touchmove", (e) => {
+      if (!isDragging) return;
+      const touch = e.touches[0];
+      moveDrag(touch.clientX, touch.clientY);
+    }, { passive: true });
+    document.addEventListener("touchend", stopDrag);
+
+    initApp();
+  </script>
+</body>
+</html>
