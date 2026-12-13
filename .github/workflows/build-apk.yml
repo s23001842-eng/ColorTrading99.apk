@@ -1,36 +1,23 @@
-name: Build ColorTrading9X APK
-
+name: Build ColorTrading99 APK
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-
-      - name: Build Debug APK
-        run: gradle assembleDebug --no-daemon
-
-      - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk ColorTrading9X.apk
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - run: gradle assembleDebug --no-daemon
+      - run: cp app/build/outputs/apk/debug/app-debug.apk ColorTrading99.apk
+      - uses: actions/upload-artifact@v4
         with:
-          name: ColorTrading9X-APK
-          path: ColorTrading9X.apk
+          name: ColorTrading99-APK
+          path: ColorTrading99.apk

@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "ColorTrading9X"
+rootProject.name = "ColorTrading99"
 include(":app")
