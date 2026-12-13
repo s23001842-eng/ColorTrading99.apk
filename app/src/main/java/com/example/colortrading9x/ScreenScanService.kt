@@ -70,7 +70,7 @@ class ScreenScanService : Service() {
             getSystemService(NotificationManager::class.java).createNotificationChannel(ch)
         }
         val notification = NotificationCompat.Builder(this, channelId)
-            .setContentTitle("COLUR TRADING 9X")
+            .setContentTitle("COLUR TRADING 99")
             .setContentText("অটো স্ক্রিন স্ক্যান চালু আছে...")
             .setSmallIcon(android.R.drawable.ic_menu_camera)
             .build()
